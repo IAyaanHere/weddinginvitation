@@ -11,18 +11,11 @@ Thumbs.db
 # Unused large mirrored media bundles (~750 MB+)
 storage/
 envelopes/
+__l5e/assets-v1/
 
 # Only track the active client background audio
 audio/*
 !audio/client-background.mp3
 
-# Ignore all unused __l5e mirrored assets except the exact envelope + telemetry files used
-__l5e/*
-!__l5e/events.1851fa895e86309c.js
-!__l5e/assets-v1/
-__l5e/assets-v1/*
-!__l5e/assets-v1/23789da6-b0ca-42df-8486-6bb14f633ef4/
-!__l5e/assets-v1/97b03a28-f2d4-4aa9-90e6-84f10dc785d0/
-
-# Local Claude/Vercel metadata if generated
+# Local Vercel metadata
 .vercel

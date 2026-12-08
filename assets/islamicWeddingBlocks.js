@@ -710,7 +710,7 @@ function BestComplimentsAndSignoff({ data }) {
           marginLeft: "-16px",
           marginRight: "-16px",
           minHeight: "520px",
-          padding: "76px 32px 86px",
+          padding: "64px 32px 78px",
           textAlign: "center",
           position: "relative",
           backgroundImage: `url(${BG_SOFT_FLORAL})`,
@@ -727,6 +727,18 @@ function BestComplimentsAndSignoff({ data }) {
           viewport: { once: true, amount: 0.2 },
           transition: { duration: 0.55 },
           children: [
+            e.jsx("img", {
+              src: "/local-media/compliments-emblem.png",
+              alt: "Iqbal-ud-Dowlah Vikar-ul-Umra Emblem",
+              style: {
+                height: "88px",
+                width: "auto",
+                margin: "0 auto 14px",
+                display: "block",
+                objectFit: "contain",
+              },
+              draggable: false,
+            }),
             e.jsx("p", {
               className: "is-mid",
               style: {

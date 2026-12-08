@@ -634,7 +634,7 @@
     "blockBackgroundThemeAnimated": false,
     "useMainThemeAsBlockBackground": false,
     "islamicData": {
-      "crestUrl": "/local-media/compliments-emblem.png",
+      "crestUrl": "/local-media/compliments-emblem.png?v=5",
       "clockUrl": "/local-media/floral-clock.png",
       "venuePalaceUrl": "/local-media/venue-palace.png",
       "countdownDateLabel": "17th December 2026",

@@ -728,7 +728,7 @@ function BestComplimentsAndSignoff({ data }) {
           transition: { duration: 0.55 },
           children: [
             e.jsx("img", {
-              src: "/local-media/compliments-emblem.png",
+              src: "/local-media/compliments-emblem.png?v=5",
               alt: "Iqbal-ud-Dowlah Vikar-ul-Umra Emblem",
               style: {
                 height: "88px",

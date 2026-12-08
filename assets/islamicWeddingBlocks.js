@@ -820,13 +820,12 @@ function BestComplimentsAndSignoff({ data }) {
           backgroundColor: "#f4eef9",
         },
         children: [
-          data.crestUrl &&
-            e.jsx("img", {
-              src: data.crestUrl,
-              alt: "Family Crest",
-              style: { height: "82px", width: "auto", margin: "0 auto 12px", display: "block" },
-              draggable: false,
-            }),
+          e.jsx("img", {
+            src: "/local-media/family-crest.png?v=old",
+            alt: "Family Crest",
+            style: { height: "82px", width: "auto", margin: "0 auto 12px", display: "block" },
+            draggable: false,
+          }),
           e.jsx("h3", {
             className: "is-plum",
             style: {

@@ -50,6 +50,30 @@ const SUITE_CSS = `
   color: ${PLUM_DEEP} !important;
   stroke: ${PLUM_DEEP} !important;
 }
+@keyframes isScrollFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(4px); }
+}
+@keyframes isScrollGlow {
+  0%, 100% { box-shadow: 0 8px 22px rgba(54, 37, 71, 0.16), 0 0 0 0 rgba(118, 87, 148, 0.28); }
+  50% { box-shadow: 0 10px 26px rgba(54, 37, 71, 0.24), 0 0 0 6px rgba(118, 87, 148, 0); }
+}
+@keyframes isChevFade {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.is-scroll-pill {
+  animation: isScrollGlow 2.4s ease-in-out infinite;
+}
+.is-scroll-chev {
+  animation: isScrollFloat 1.5s ease-in-out infinite;
+}
+.is-scroll-chev path:first-child {
+  animation: isChevFade 1.5s ease-in-out infinite;
+}
+.is-scroll-chev path:last-child {
+  animation: isChevFade 1.5s ease-in-out 0.28s infinite;
+}
 `;
 
 function downloadIcs({ title, dateIso, location, description }) {
@@ -702,10 +726,97 @@ function CeremonySection({ ev, bgUrl, venueIllustration, isArch = false }) {
   });
 }
 
-function BestComplimentsAndSignoff({ data }) {
+function FloatingScrollHint({ targetRef }) {
+  const [vis, setVis] = g.useState(1);
+
+  g.useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = targetRef && targetRef.current;
+      if (!el) return;
+      const vh = window.innerHeight || 800;
+      const top = el.getBoundingClientRect().top;
+      const next = Math.max(0, Math.min(1, (top - vh * 0.78) / (vh * 0.34)));
+      setVis(next);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [targetRef]);
+
+  const hidden = vis < 0.03;
+  return e.jsx("div", {
+    style: {
+      position: "fixed",
+      left: "50%",
+      bottom: "20px",
+      zIndex: 35,
+      opacity: vis,
+      transform: `translate3d(-50%, ${(1 - vis) * 12}px, 0)`,
+      transition: "opacity 0.45s ease, transform 0.45s ease",
+      pointerEvents: hidden ? "none" : "auto",
+    },
+    children: e.jsxs("button", {
+      type: "button",
+      onClick: () =>
+        window.scrollBy({ top: Math.round((window.innerHeight || 720) * 0.78), behavior: "smooth" }),
+      className: "is-plum is-scroll-pill",
+      "aria-label": "Scroll down",
+      style: {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "8px",
+        padding: "8px 16px",
+        borderRadius: "9999px",
+        background: "rgba(250, 245, 253, 0.9)",
+        backdropFilter: "blur(10px)",
+        WebkitBackdropFilter: "blur(10px)",
+        border: "1px solid rgba(118, 87, 148, 0.38)",
+        cursor: "pointer",
+      },
+      children: [
+        e.jsx("span", {
+          style: {
+            fontFamily: "'Cinzel', serif",
+            fontSize: "10px",
+            letterSpacing: "0.2em",
+            fontWeight: 700,
+          },
+          children: "SCROLL DOWN",
+        }),
+        e.jsxs("svg", {
+          viewBox: "0 0 16 16",
+          className: "is-scroll-chev",
+          style: { width: "13px", height: "13px", flexShrink: 0 },
+          fill: "none",
+          stroke: PLUM_DEEP,
+          strokeWidth: "1.8",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          children: [
+            e.jsx("path", { d: "M4 4.5 L8 8.5 L12 4.5" }),
+            e.jsx("path", { d: "M4 9.5 L8 13.5 L12 9.5" }),
+          ],
+        }),
+      ],
+    }),
+  });
+}
+
+function BestComplimentsAndSignoff({ data, sectionRef }) {
   return e.jsxs(e.Fragment, {
     children: [
       e.jsx("section", {
+        ref: sectionRef,
         style: {
           marginLeft: "-16px",
           marginRight: "-16px",
@@ -864,6 +975,7 @@ function BestComplimentsAndSignoff({ data }) {
 }
 
 export function IslamicWeddingSuite({ data, eventDate }) {
+  const complimentsRef = g.useRef(null);
   if (!data) return null;
   const events = data.events || {};
   const mainEventsOnly =
@@ -925,7 +1037,8 @@ export function IslamicWeddingSuite({ data, eventDate }) {
           ],
         }),
       e.jsx(FloralSeamDivider, { variant: 1 }),
-      e.jsx(BestComplimentsAndSignoff, { data }),
+      e.jsx(BestComplimentsAndSignoff, { data, sectionRef: complimentsRef }),
+      e.jsx(FloatingScrollHint, { targetRef: complimentsRef }),
     ],
   });
 }

@@ -1,0 +1,1 @@
+import{r as t}from"./main-Y6plfeu4.js";const e=t.createContext({editing:!1,onPatch:()=>{},textScales:{},setTextScale:()=>{},textColors:{},setTextColor:()=>{}}),n=e.Provider,s=()=>t.useContext(e);export{n as I,s as u};

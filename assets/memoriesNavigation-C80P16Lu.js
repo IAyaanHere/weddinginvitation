@@ -1,0 +1,1 @@
+const r="/dashboard?mode=memories",t=e=>{try{return new URLSearchParams(e).get("mode")==="memories"?"memories":"invitation"}catch{return"invitation"}},a=e=>{try{return new URLSearchParams(e).get("existing")==="1"}catch{return!1}};export{r as M,a,t as i};

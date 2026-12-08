@@ -1,0 +1,1 @@
+const t="demo@wooowinvites.com",r="46c46a40-9023-4dd0-a3ac-8bd452772206",s="sandbox.wooowinvites.com";function e(n){const o=(n==null?void 0:n.trim().toLowerCase())||"";return o.startsWith("planner-demo-")&&o.endsWith("@"+s)}function E(n){return(n==null?void 0:n.trim().toLowerCase())===t||e(n)}function c(n){return n===r}export{E as a,c as i};

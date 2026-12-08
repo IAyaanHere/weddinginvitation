@@ -1,0 +1,1 @@
+import{a7 as n,bj as y,r as u,bk as c,bl as l}from"./main-Y6plfeu4.js";function f(e,r){const o=n(),t=y(o.pathname,o.key),[a,s]=u.useState(()=>c(t,e,r));return u.useLayoutEffect(()=>{l(t,e,a)},[t,e,a]),[a,s]}export{f as u};

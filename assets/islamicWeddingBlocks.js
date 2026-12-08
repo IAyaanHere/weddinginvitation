@@ -855,6 +855,9 @@ function BestComplimentsAndSignoff({ data }) {
 export function IslamicWeddingSuite({ data, eventDate }) {
   if (!data) return null;
   const events = data.events || {};
+  const mainEventsOnly =
+    typeof window !== "undefined" &&
+    /^\/wedding(?:\/|$)/.test(window.location.pathname);
   return e.jsxs("div", {
     className: "islamic-suite w-full",
     children: [
@@ -888,7 +891,8 @@ export function IslamicWeddingSuite({ data, eventDate }) {
             }),
           ],
         }),
-      events.manja &&
+      !mainEventsOnly &&
+        events.manja &&
         e.jsxs(e.Fragment, {
           children: [
             e.jsx(FloralSeamDivider, { variant: 1 }),
@@ -898,7 +902,8 @@ export function IslamicWeddingSuite({ data, eventDate }) {
             }),
           ],
         }),
-      events.sanchak &&
+      !mainEventsOnly &&
+        events.sanchak &&
         e.jsxs(e.Fragment, {
           children: [
             e.jsx(FloralSeamDivider, { variant: 2 }),

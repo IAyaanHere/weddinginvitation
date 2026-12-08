@@ -6,6 +6,10 @@
       "destination": "/invite/demo-5f7e70.html"
     },
     {
+      "source": "/wedding",
+      "destination": "/invite/demo-5f7e70.html"
+    },
+    {
       "source": "/__l5e/assets-v1/23789da6-b0ca-42df-8486-6bb14f633ef4/wisteria-gate-envelope-poster.jpg",
       "destination": "/local-media/wisteria-gate-envelope-poster.jpg"
     },

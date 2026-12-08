@@ -1,13 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [
+  "rewrites": [
     {
       "source": "/",
-      "destination": "/invite/demo-5f7e70",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
+      "destination": "/invite/demo-5f7e70.html"
+    },
     {
       "source": "/__l5e/assets-v1/23789da6-b0ca-42df-8486-6bb14f633ef4/wisteria-gate-envelope-poster.jpg",
       "destination": "/local-media/wisteria-gate-envelope-poster.jpg"
@@ -15,6 +12,10 @@
     {
       "source": "/__l5e/assets-v1/97b03a28-f2d4-4aa9-90e6-84f10dc785d0/wisteria-gate-envelope.mp4",
       "destination": "/local-media/wisteria-gate-envelope.mp4"
+    },
+    {
+      "source": "/__l5e/assets-v1/dbc0dd8f-17f0-4685-8868-84be83e436bb/envelope-poster-20.jpg",
+      "destination": "/local-media/envelope-poster-20.jpg"
     },
     {
       "source": "/invite/:slug",

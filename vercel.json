@@ -18,6 +18,14 @@
       "destination": "/local-media/envelope-poster-20.jpg"
     },
     {
+      "source": "/__l5e/assets-v1/7ff9cfea-458d-42c4-bf04-3d862d09562d/block-bg-animated-clouds.mp4",
+      "destination": "/local-media/block-bg-animated-clouds.mp4"
+    },
+    {
+      "source": "/__l5e/assets-v1/6a385ad2-d30f-4b13-a6fd-7d2cce9ba705/block-bg-animated-clouds-poster.jpg",
+      "destination": "/local-media/block-bg-animated-clouds-poster.jpg"
+    },
+    {
       "source": "/invite/:slug",
       "destination": "/invite/demo-5f7e70.html"
     }

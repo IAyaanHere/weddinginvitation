@@ -757,8 +757,8 @@
   "default_max_guests": 1,
   "envelope_font_size": 13,
   "headline_font_size": 30,
-  "social_share_image": "/storage/v1/object/public/invitation-assets/share-images/98032531-8029-42fd-8ba2-3f50d3ab7f3a-1776959218820.png?v=1776959220096",
-  "social_share_title": null,
+  "social_share_image": "https://afzalhania.vercel.app/local-media/og-afzal-hanifa.jpg",
+  "social_share_title": "Afzal & Hanifa — Wedding & Valima Invitation",
   "subtitle_font_size": 20,
   "envelope_font_style": "Great Vibes",
   "envelope_text_color": "#722F37",
@@ -767,6 +767,6 @@
   "content_translations": {},
   "background_video_loop": true,
   "background_video_sound": false,
-  "social_share_description": null,
+  "social_share_description": "With the blessings of Allah, cordially inviting you to the Wedding & Valima Ceremonies of Dr. Mohammed Afzaluddin Khan & Amtul Hanifa Qadri (17 – 19 December 2026).",
   "background_overlay_opacity": 0
 }

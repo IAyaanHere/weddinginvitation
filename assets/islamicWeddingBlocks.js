@@ -52,11 +52,17 @@ const SUITE_CSS = `
 }
 @keyframes isScrollFloat {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(4px); }
+  50% { transform: translateY(3px); }
 }
 @keyframes isScrollGlow {
-  0%, 100% { box-shadow: 0 8px 22px rgba(54, 37, 71, 0.16), 0 0 0 0 rgba(118, 87, 148, 0.28); }
-  50% { box-shadow: 0 10px 26px rgba(54, 37, 71, 0.24), 0 0 0 6px rgba(118, 87, 148, 0); }
+  0%, 100% { box-shadow: 0 10px 26px rgba(54, 37, 71, 0.18), 0 0 0 0 rgba(181, 146, 91, 0.30); }
+  50% { box-shadow: 0 12px 30px rgba(54, 37, 71, 0.26), 0 0 0 7px rgba(181, 146, 91, 0); }
+}
+@keyframes isScrollDrop {
+  0% { transform: translateY(0px); opacity: 0; }
+  25% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateY(7px); opacity: 0; }
 }
 @keyframes isChevFade {
   0%, 100% { opacity: 0.35; }
@@ -64,6 +70,9 @@ const SUITE_CSS = `
 }
 .is-scroll-pill {
   animation: isScrollGlow 2.4s ease-in-out infinite;
+}
+.is-scroll-drop {
+  animation: isScrollDrop 1.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
 }
 .is-scroll-chev {
   animation: isScrollFloat 1.5s ease-in-out infinite;
@@ -758,11 +767,11 @@ function FloatingScrollHint({ targetRef }) {
     style: {
       position: "fixed",
       left: "50%",
-      bottom: "20px",
+      bottom: "44px",
       zIndex: 35,
       opacity: vis,
-      transform: `translate3d(-50%, ${(1 - vis) * 12}px, 0)`,
-      transition: "opacity 0.45s ease, transform 0.45s ease",
+      transform: `translate3d(-50%, ${(1 - vis) * 14}px, 0)`,
+      transition: "opacity 0.5s ease, transform 0.5s ease",
       pointerEvents: hidden ? "none" : "auto",
     },
     children: e.jsxs("button", {
@@ -774,21 +783,44 @@ function FloatingScrollHint({ targetRef }) {
       style: {
         display: "inline-flex",
         alignItems: "center",
-        gap: "8px",
-        padding: "8px 16px",
+        gap: "9px",
+        padding: "8px 16px 8px 13px",
         borderRadius: "9999px",
-        background: "rgba(250, 245, 253, 0.9)",
-        backdropFilter: "blur(10px)",
-        WebkitBackdropFilter: "blur(10px)",
-        border: "1px solid rgba(118, 87, 148, 0.38)",
+        background: "linear-gradient(180deg, rgba(254, 250, 255, 0.94) 0%, rgba(244, 234, 252, 0.92) 100%)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(181, 146, 91, 0.48)",
         cursor: "pointer",
       },
       children: [
         e.jsx("span", {
+          "aria-hidden": "true",
+          style: {
+            width: "13px",
+            height: "21px",
+            borderRadius: "9999px",
+            border: "1.4px solid rgba(93, 61, 122, 0.75)",
+            display: "inline-flex",
+            justifyContent: "center",
+            paddingTop: "3.5px",
+            flexShrink: 0,
+          },
+          children: e.jsx("span", {
+            className: "is-scroll-drop",
+            style: {
+              width: "3px",
+              height: "5px",
+              borderRadius: "9999px",
+              background: "linear-gradient(180deg, #b5925b 0%, #5d3d7a 100%)",
+              display: "block",
+            },
+          }),
+        }),
+        e.jsx("span", {
           style: {
             fontFamily: "'Cinzel', serif",
             fontSize: "10px",
-            letterSpacing: "0.2em",
+            letterSpacing: "0.22em",
             fontWeight: 700,
           },
           children: "SCROLL DOWN",
@@ -796,7 +828,7 @@ function FloatingScrollHint({ targetRef }) {
         e.jsxs("svg", {
           viewBox: "0 0 16 16",
           className: "is-scroll-chev",
-          style: { width: "13px", height: "13px", flexShrink: 0 },
+          style: { width: "12px", height: "12px", flexShrink: 0 },
           fill: "none",
           stroke: PLUM_DEEP,
           strokeWidth: "1.8",
